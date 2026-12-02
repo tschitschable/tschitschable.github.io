@@ -1,0 +1,125 @@
+:root {
+  --bg: #ececec;
+  --ink: #142018;
+  --muted: #3d5344;
+  --karton: #8a5a1a;
+  --abfall: #1f3d2a;
+  --tile-karton: #f4ebe0;
+  --tile-abfall: #e4eee6;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Sora", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100dvh;
+}
+
+.app {
+  min-height: 100dvh;
+  padding:
+    calc(1.5rem + var(--safe-top)) 1.25rem calc(1.5rem + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.brand {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pickup {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: clamp(8.5rem, 22vh, 11rem);
+  padding: 1.35rem 1.4rem;
+  border-radius: 1.35rem;
+  border: 1px solid rgba(20, 32, 24, 0.06);
+  box-shadow: 0 6px 18px rgba(20, 32, 24, 0.08);
+  animation: rise 420ms ease-out both;
+}
+
+.pickup--karton {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.55), transparent 55%),
+    var(--tile-karton);
+  color: var(--karton);
+}
+
+.pickup--abfall {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.45), transparent 55%),
+    var(--tile-abfall);
+  color: var(--abfall);
+  animation-delay: 80ms;
+}
+
+.pickup--karton .label {
+  color: color-mix(in srgb, var(--karton) 72%, var(--muted));
+}
+
+.pickup--abfall .label {
+  color: color-mix(in srgb, var(--abfall) 65%, var(--muted));
+}
+
+.label {
+  margin: 0;
+  font-size: clamp(0.95rem, 3.2vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.date {
+  margin: 0;
+  font-size: clamp(2.35rem, 10vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: inherit;
+}
+
+.status {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #8a2f1f;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pickup {
+    animation: none;
+  }
+}
