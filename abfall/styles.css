@@ -59,6 +59,27 @@ body {
   border: 1px solid rgba(20, 32, 24, 0.06);
   box-shadow: 0 6px 18px rgba(20, 32, 24, 0.08);
   animation: rise 420ms ease-out both;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  user-select: none;
+}
+
+.pickup:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.pickup:active {
+  transform: scale(0.985);
+}
+
+.pickup.is-open {
+  box-shadow: 0 10px 24px rgba(20, 32, 24, 0.12);
+}
+
+.pickup.is-open .date {
+  display: none;
 }
 
 .pickup--karton {
@@ -99,6 +120,27 @@ body {
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: inherit;
+}
+
+.more-dates {
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.more-dates li {
+  font-size: clamp(1.7rem, 7.5vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: inherit;
+}
+
+.more-dates[hidden] {
+  display: none;
 }
 
 .status {
